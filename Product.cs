@@ -13,6 +13,7 @@ namespace Affärssystem
         public Category Category { get; set; }
         public int NumberOfItems { get; set; } // New property
 
+        // *************************************************
         public Product(int id, string name, int price, Category category, int numberOfItems)
         {
             Id = id;
@@ -28,7 +29,8 @@ namespace Affärssystem
             return $"{Id},{Name},{Price},{Category.Id},{NumberOfItems}";
         }
         */
-        
+
+        // *************************************************
         public virtual string ToCsv()
         {
             // Helper function to escape and quote fields
@@ -45,7 +47,7 @@ namespace Affärssystem
 
             return $"{Id},{EscapeField(Name)},{Price},{EscapeField(Category.Name)},{NumberOfItems}";
         }
-        
+
         /*
         public virtual string ToCsv(string field)
         {
@@ -62,10 +64,10 @@ namespace Affärssystem
                     field = field.Replace(field, "\"field\"");
 
                     // field = field.Replace(field, "\"field\"");
-
-
                 }
             }
+
+            // MessageBox.Show($"ToCsv: {Id},{Name},{Price},{Category.Name},{NumberOfItems}");
             // Helper function to escape and quote fields
             string EscapeField(string field)
             {

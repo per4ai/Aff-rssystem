@@ -40,7 +40,7 @@
             refundButton = new Button();
             button7 = new Button();
             // button4 = new Button();
-            buttonAddToPurchase = new System.Windows.Forms.Button();
+            // buttonAddToPurchase = new System.Windows.Forms.Button();
             // buttonAddToRefund = new System.Windows.Forms.Button();
 
             buttonAddToRefund = new Button(); // Ensure buttonAddToRefund is initialized
@@ -255,7 +255,7 @@
             AutoSize = true;
             BackColor = SystemColors.GradientActiveCaption;
             ClientSize = new Size(1000, 757);
-            Controls.Add(button4);
+            //Controls.Add(button4);
             Controls.Add(button7);
             Controls.Add(refundButton);
             Controls.Add(receiptTextBox);
@@ -299,6 +299,6 @@
         private TextBox receiptTextBox;
         private Button refundButton;
         private Button button7;
-        private Button button4;
+        //private Button button4;
     }
 }

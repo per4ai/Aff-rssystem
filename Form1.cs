@@ -8,11 +8,12 @@ namespace Affärssystem
     public partial class Form1 : Form
     {
         private CSVReadWrite csvReadWrite = new CSVReadWrite();
-        
+
+        // *************************************************
         public Form1()
         {
             InitializeComponent();
-            
+
             if (csvReadWrite.Categories == null || !csvReadWrite.Categories.Any())
             {
                 csvReadWrite.InitializeCategories();
@@ -23,14 +24,15 @@ namespace Affärssystem
 
             // Define the relative path to the default file
             string defaultFilePath = Path.Combine(baseDirectory, "CSV_DB.csv");
-            
+
             // MessageBox.Show($"defaultFilePath: {defaultFilePath}");
-            
+
             if (File.Exists(defaultFilePath))
             {
                 // MessageBox.Show($"file exist: {defaultFilePath}");
 
-                try {
+                try
+                {
                     csvReadWrite.ReadFile(defaultFilePath, csvReadWrite.GetOutputTextBox());
                     csvReadWrite.CurrentFilePath = defaultFilePath;
                 }
@@ -53,7 +55,8 @@ namespace Affärssystem
             textBox1.Text = $"Nu med autoladdning av {csvReadWrite.Products.Count} produkter från default filen. Ni behöver inte ladda filerna manuellt längre !!! Kvitto-, återbäringsfunktioner. Och sök på attribut i Lager. Affärssystem V2";
 
         }
-       
+
+        // *************************************************
         private void buttonLoadFile_Click(object sender, EventArgs e)
         {
             // MessageBox.Show("Load button clicked in Form1");
@@ -69,23 +72,26 @@ namespace Affärssystem
                     csvReadWrite.ReadFile(filePath, csvReadWrite.GetOutputTextBox());
 
                     //csvReadWrite.CurrentFilePath = filePath;
-                    
+
                 }
             }
         }
-       
+
+        // *************************************************
         private void buttonOpenLager_Click(object sender, EventArgs e)
         {
             Lager lagerForm = new Lager(csvReadWrite);
             lagerForm.Show();
         }
 
+        // *************************************************
         private void buttonOpenKassa_Click(object sender, EventArgs e)
         {
             Kassa kassaForm = new Kassa(csvReadWrite);
             kassaForm.Show();
         }
-        
+
+        // *************************************************
         private void SaveCSVFile_Click(object sender, EventArgs e)
         {
             try
@@ -113,7 +119,8 @@ namespace Affärssystem
                 MessageBox.Show($"Error saving file: {ex.Message}");
             }
         }
-        
+
+        // *************************************************
         private void label5_Click(object sender, EventArgs e)
         {
 
@@ -128,14 +135,15 @@ namespace Affärssystem
         {
 
         }
-        
+
+        // *************************************************
         private void button1_Click(object sender, EventArgs e)
         {
             // First save the file
             SaveCSVFile_Click(sender, e);
             // This quit the application
             Application.Exit();
-           
+
         }
     }
 }

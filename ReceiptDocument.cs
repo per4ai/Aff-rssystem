@@ -1,7 +1,7 @@
 using QuestPDF.Fluent;
 using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
-namespace Aff‰rssystem
+namespace Aff√§rssystem
 {
     public class ReceiptDocument : IDocument
     {

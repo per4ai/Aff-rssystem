@@ -37,6 +37,7 @@ namespace Affärssystem
 
         private bool? isRefundMode = null; // Tracks the mode of the current trolley
 
+        // ******************************************
         public Kassa(CSVReadWrite csvReadWrite)
         {
             InitializeComponent(); // Removed the argument 'GetV()' as InitializeComponent does not take any arguments.  
@@ -57,6 +58,7 @@ namespace Affärssystem
             LoadProducts();
         }
 
+        // *************************************************
         // LoadProducts()
         private void LoadProducts()
         {
@@ -87,8 +89,8 @@ namespace Affärssystem
 
             // MessageBox.Show($"loadproducts-product-microsoft!!!{csvReadWrite.Products[7].NumberOfItems}");
         }
-        
 
+        // *************************************************
         private void AddToTrolley(int productId, int quantity, bool isRefund)
         {
             // Set the mode based on the first product added
@@ -144,8 +146,6 @@ namespace Affärssystem
         }
 
         //***************************************
-        //***************************************
-        
         private void buttonAddToPurchase_Click(object sender, EventArgs e)
         {
             if (dataGridViewProducts.SelectedRows.Count > 0)
@@ -184,6 +184,7 @@ namespace Affärssystem
             }
         }
 
+        // *****************************************
         // buttonAddToRefund_Click(object sender, EventArgs e)
         private void buttonAddToRefund_Click(object sender, EventArgs e)
         {
@@ -210,9 +211,8 @@ namespace Affärssystem
                 MessageBox.Show("Please select a product to add to the trolley.");
             }
         }
+        
         //****************************************
-        //****************************************
-
         // UpdateTrolley() 
         private void UpdateTrolley() // Kallas i AddToTrolley
         {
@@ -249,7 +249,7 @@ namespace Affärssystem
             dataGridViewTrolley.DataSource = trolleyDataTable;
         }
 
-
+        // *************************************************
         // buttonProcessPurchase_Click(object sender, EventArgs e)
         private void buttonProcessPurchase_Click(object sender, EventArgs e)
         {
@@ -306,6 +306,7 @@ namespace Affärssystem
             LoadProducts();
         }
 
+        // *****************************************
         // ClearTrolley()
         private void ClearTrolley()
         {
@@ -314,6 +315,7 @@ namespace Affärssystem
             UpdateTrolley();
         }
 
+        // *************************************************
         // Hur_info_Click(object sender, EventArgs e)
         private void Hur_info_Click(object sender, EventArgs e)
         {
@@ -323,8 +325,8 @@ namespace Affärssystem
 
         }
 
+        // *************************************************
         // Update the instantiation of ReceiptDocument to use the correct namespace for the Product list.
-       
         // buttonSaveAsPdf_Click(object sender, EventArgs e)
         private void buttonSaveAsPdf_Click(object sender, EventArgs e)
         {
@@ -341,6 +343,7 @@ namespace Affärssystem
             MessageBox.Show("Receipt saved as PDF.");
         }
 
+        // *************************************************
         // button6_Click(object sender, EventArgs e)
         private void button6_Click(object sender, EventArgs e)
         {
@@ -350,7 +353,7 @@ namespace Affärssystem
 
         }
 
-
+        // *************************************************
         // PrintDocument_PrintPage(object sender, PrintPageEventArgs e)
         private void PrintDocument_PrintPage(object sender, PrintPageEventArgs e)
         {
@@ -377,6 +380,7 @@ namespace Affärssystem
             }
         }
 
+        // *************************************************
         // buttonPrintReceipt_Click(object sender, EventArgs e)
         private void buttonPrintReceipt_Click(object sender, EventArgs e)
         {
@@ -404,6 +408,7 @@ namespace Affärssystem
             printDocument.PrintPage -= PrintDocument_PrintPage;
         }
 
+        // *************************************************
         // buttonPrintToPaper_Click(object sender, EventArgs e)
         private void buttonPrintToPaper_Click(object sender, EventArgs e)
         {
@@ -431,8 +436,8 @@ namespace Affärssystem
             printDocument.PrintPage -= PrintDocument_PrintPage;
         }
 
+        // *************************************************
         // REFUND - Method to handle the refund process
-
         // buttonRefund_Click(object sender, EventArgs e)
         private void buttonRefund_Click(object sender, EventArgs e)
         {
@@ -469,6 +474,8 @@ namespace Affärssystem
             LoadProducts();
 
         }
+
+        // *************************************************
 
         // GenerateRefundReceipt()
         private string GenerateRefundReceipt()
@@ -509,6 +516,7 @@ namespace Affärssystem
 
         }
 
+        // *************************************************
         // button7_Click(object sender, EventArgs e)
         private void button7_Click(object sender, EventArgs e)
         {
