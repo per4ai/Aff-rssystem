@@ -185,9 +185,9 @@
             label6.ForeColor = SystemColors.ButtonFace;
             label6.Location = new Point(7, 9);
             label6.Name = "label6";
-            label6.Size = new Size(632, 47);
+            label6.Size = new Size(627, 47);
             label6.TabIndex = 12;
-            label6.Text = "               - Affärssystemet för alla - V2  ";
+            label6.Text = "           - Affärssystemet för alla - L5V1  ";
             label6.Click += label6_Click;
             // 
             // button2

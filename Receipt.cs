@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Affärssystem
+namespace AffÃ¤rssystem
 {
     public class Receipt
     {
@@ -22,7 +22,7 @@ namespace Affärssystem
         {
             var receipt = new System.Text.StringBuilder();
             receipt.AppendLine("                           - Kvitto -           ");
-            receipt.AppendLine("                 - Affärsystem för alla -       ");
+            receipt.AppendLine("                 - Affï¿½rsystem fï¿½r alla -       ");
             receipt.AppendLine($"                   {ReceiptDate:yyyy-MM-dd HH:mm:ss}             ");
             receipt.AppendLine("--------------------------------------------------------------");
             receipt.AppendLine("Produkt             Antal     Pris              Totalt");

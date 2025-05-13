@@ -2,9 +2,13 @@
 using System.Data;
 
 using System.IO;
+using System.Net;
 using System.Windows.Forms;
 using System.Windows.Forms.Design;
+using System.Xml;
+using System.Xml.Linq;
 using static System.Net.WebRequestMethods;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement;
 
 namespace Affärssystem
@@ -13,11 +17,16 @@ namespace Affärssystem
     {
         private CSVReadWrite csvReadWrite;
 
+        // private CentLagerXMLAPI centLagerXMLAPI;
+
+        // *************************************************
         public Lager(CSVReadWrite csvReadWrite)
         {
             InitializeComponent();
             this.csvReadWrite = csvReadWrite;
             csvReadWrite.InitializeCategories();
+
+            // centLagerXMLAPI = new CentLagerXMLAPI();
 
             // Clear the ComboBox items to avoid duplicates
             comboBoxCategory.Items.Clear();
@@ -29,6 +38,7 @@ namespace Affärssystem
                 if (uniqueCategories.Add(category.Name)) // Add only if it's not already in the HashSet
                 {
                     comboBoxCategory.Items.Add(category.Name);
+                    // comboBoxCategory.SelectedItem = "Generic"; // Set default selected item 
                 }
 
             }
@@ -44,6 +54,7 @@ namespace Affärssystem
 
         }
 
+        // *************************************************
         private void buttonLoadFile_Click(object sender, EventArgs e) // Load button clicked
         {
             using (OpenFileDialog openFileDialog = new OpenFileDialog())
@@ -61,7 +72,7 @@ namespace Affärssystem
                     // textBox2.Text = $"Loaded {csvReadWrite.Products.Count} products from the CSV file.";
                     // comboBoxCategory.SelectedItem when loading file
                     comboBoxCategory.SelectedItem = "Generic";
-                    
+
                     LoadProducts();
                 }
             }
@@ -69,6 +80,7 @@ namespace Affärssystem
 
         private DataTable productDataTable;
 
+        // *************************************************
         private void LoadProducts()
         {
             // Create a DataTable to hold the product data
@@ -98,6 +110,7 @@ namespace Affärssystem
             PopulateComboBoxWithColumnNames();
         }
 
+        // *************************************************
         private void AddProductToDataTable(Product product)
         {
             DataRow row = productDataTable.NewRow();
@@ -140,6 +153,7 @@ namespace Affärssystem
             productDataTable.Rows.Add(row);
         }
 
+        // *************************************************
         private void AddNewProduct(Product product)
         {
             // Add the product to the Products list
@@ -149,6 +163,7 @@ namespace Affärssystem
             AddProductToDataTable(product);
         }
 
+        // *************************************************
         private void DeleteProductFromDataTable(int productId)
         {
             // Find the row with the specified product ID
@@ -160,6 +175,7 @@ namespace Affärssystem
             }
         }
 
+        // *************************************************
         private void UpdateColumnNames(string categoryName)
         {
             if (categoryName == "Movie")
@@ -223,34 +239,54 @@ namespace Affärssystem
             }
             label11.Text = "NumbersOfItems";
         }
-       
+
+        // *************************************************
         private void comboBoxCategory_SelectedIndexChanged(object sender, EventArgs e)
         {
-            string selectedCategory = comboBoxCategory.SelectedItem.ToString();
-            UpdateColumnNames(selectedCategory);
-
-            // Update comboBox1 with relevant column names
-            UpdateComboBox1WithRelevantColumns(selectedCategory);
-
-            // Filter the products based on the selected category
-            DataView dataView = new DataView(productDataTable);
-
-            dataView.RowFilter = $"Category = '{selectedCategory}'";
-
-            if (selectedCategory == "Generic")
+            try
             {
-                // Show all products if "Generic" is selected
-                dataView.RowFilter = string.Empty;
+                if (comboBoxCategory.SelectedItem == null)
+                {
+                    // Handle the case is null  and then selected item is set to "Generic"
+                    MessageBox.Show("Please select a category.");
+                    comboBoxCategory.SelectedItem = "Generic";
+                    return;
+                }
+                var selectedCategory = comboBoxCategory.SelectedItem.ToString();
+                // UpdateColumnNames(selectedCategory);
+
+                // Update comboBox1 with relevant column names
+                UpdateComboBox1WithRelevantColumns(selectedCategory);
+
+                // Filter the products based on the selected category
+                DataView dataView = new DataView(productDataTable);
+
+                dataView.RowFilter = $"Category = '{selectedCategory}'";
+
+                if (selectedCategory == "Generic")
+                {
+                    // Show all products if "Generic" is selected
+                    dataView.RowFilter = string.Empty;
+                }
+
+                // Bind the filtered DataView to the DataGridView
+                dataGridView1.DataSource = dataView;
+
+                // Synchronize column names or UI components
+                UpdateColumnNames(selectedCategory);
+
+                ClearTextBoxes(); // Clear the textboxes when a new category is selected
+                textBox4.Text = selectedCategory; // Display the selected category in the TextBox
+                searchTextBox.Text = string.Empty; // Clear the search text when a new category is selected
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show($"An error occurred while updating the category: {ex.Message}");
             }
 
-            // Bind the filtered DataView to the DataGridView
-            dataGridView1.DataSource = dataView;
-
-            ClearTextBoxes(); // Clear the textboxes when a new category is selected
-            textBox4.Text = selectedCategory; // Display the selected category in the TextBox
         }
-        
 
+        // *************************************************
         private void buttonAddProduct_Click(object sender, EventArgs e)
         {
             try
@@ -341,10 +377,11 @@ namespace Affärssystem
                 MessageBox.Show($"Error adding product: {ex.Message}");
             }
             // Error respons for input format as commas
-            textBox12.Text = csvReadWrite.OutputTextBox.Text; 
+            textBox12.Text = csvReadWrite.OutputTextBox.Text;
 
         }
 
+        // *************************************************
         private void ClearTextBoxes()
         {
             textBox1.Clear();
@@ -358,6 +395,7 @@ namespace Affärssystem
             textBox9.Clear();
         }
 
+        // *************************************************
         private void ButtonAddAllProducts_Click(object sender, EventArgs e)
         {
 
@@ -366,9 +404,10 @@ namespace Affärssystem
             UpdateColumnNames("Generic");
             // Add all products to the DataTable
             dataGridView1.DataSource = new DataView(productDataTable);
-         
+
         }
 
+        // *************************************************
         private void dataGridview1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
             try
@@ -398,6 +437,7 @@ namespace Affärssystem
             }
         }
 
+        // *************************************************
         private void selectedProductDetails_Click(object sender, EventArgs e)
         {
             try
@@ -435,6 +475,7 @@ namespace Affärssystem
             }
         }
 
+        // *************************************************
         private void buttonDeleteProduct_Click(object sender, EventArgs e)
         {
 
@@ -508,14 +549,15 @@ namespace Affärssystem
 
         }
 
+        // *************************************************
         private void button6_Click(object sender, EventArgs e)
         {
             this.Hide();
         }
 
+        // *************************************************
         private void button9_Click(object sender, EventArgs e)
         {
-
             try
             {
                 if (string.IsNullOrEmpty(csvReadWrite.CurrentFilePath))
@@ -540,6 +582,7 @@ namespace Affärssystem
             }
         }
 
+        // *************************************************
         private void buttonLeverance_Click(object sender, EventArgs e)
         {
             try
@@ -590,49 +633,71 @@ namespace Affärssystem
             }
         }
 
-        // Search functionality
-               private void textBoxSearch_TextChanged(object sender, EventArgs e)
+        // *************************************************
+        private void textBoxSearch_TextChanged(object sender, EventArgs e)
         {
-            if (productDataTable != null && comboBox1.SelectedItem != null)
+            try
             {
-                string selectedColumn = comboBox1.SelectedItem.ToString(); // Get the selected column
-                string searchText = searchTextBox.Text; // Get the search text
-
-                // Create a filter expression
-                string filterExpression = string.Empty;
-
-                if (!string.IsNullOrEmpty(searchText))
+                if (productDataTable != null && comboBox1.SelectedItem != null)
                 {
-                    // Apply filter to the selected column
-                    filterExpression = $"{selectedColumn} LIKE '%{searchText}%'";
-                }
+                    string selectedColumn = comboBox1.SelectedItem.ToString(); // Column name selected
+                    string searchText = searchTextBox.Text; // Get user's search input
 
-                // Apply the filter
-                //productDataTable.DefaultView.RowFilter = filterExpression;
+                    // dataGridView1.DataSource = productDataTable.DefaultView;
 
+                    MessageBox.Show(productDataTable.Columns.Count.ToString());
 
-                if (productDataTable.Columns.Contains(selectedColumn))
-                {
+                    // Ensure column exists
+                    if (!productDataTable.Columns.Contains(selectedColumn))
+                    {
+                        MessageBox.Show($"Column '{selectedColumn}' does not exist in the data table.");
+                        return;
+                    }
+
+                    // Handle search logic for strings and non-strings
+                    string filterExpression = string.Empty;
+                    if (string.IsNullOrEmpty(searchText))
+                    {
+                        productDataTable.DefaultView.RowFilter = string.Empty; // Show all rows
+                    }
+                    else if (productDataTable.Columns[selectedColumn].DataType == typeof(string))
+                    {
+                        // Case-insensitive search for strings
+                        filterExpression = $"CONVERT([{selectedColumn}], System.String) LIKE '%{searchText}%'";
+                    }
+                    else
+                    {
+                        // Exact match for numeric or other types
+                        if (decimal.TryParse(searchText, out _))
+                        {
+                            filterExpression = $"{selectedColumn} = {searchText}";
+                        }
+                        else
+                        {
+                            MessageBox.Show("Invalid search input for numeric column.");
+                            return;
+                        }
+                    }
+
+                    // Apply filter
                     productDataTable.DefaultView.RowFilter = filterExpression;
                 }
                 else
                 {
-                    // Handle the case where the column does not exist
-                    MessageBox.Show($"Column '{selectedColumn}' does not exist in the data table.");
+                    // Reset filter if no input or no column selected
+                    productDataTable.DefaultView.RowFilter = string.Empty;
                 }
 
-
-                // Update the DataGridView
+                // Update DataGridView
                 dataGridView1.DataSource = productDataTable.DefaultView;
             }
-            else
+            catch (Exception ex)
             {
-                // Clear the filter if no column is selected or search text is empty
-                productDataTable.DefaultView.RowFilter = string.Empty;
-                dataGridView1.DataSource = productDataTable.DefaultView;
+                MessageBox.Show($"An error occurred during the search: {ex.Message}");
             }
         }
-        
+
+        // *************************************************
         private void comboBoxCategory_SelectedSearchIndexChanged(object sender, EventArgs e)
         {
             if (productDataTable != null)
@@ -657,8 +722,8 @@ namespace Affärssystem
                 dataGridView1.DataSource = dataView;
             }
         }
-        
-        
+
+        // *************************************************
         private void PopulateComboBoxWithColumnNames()
         {
             // Clear existing items to avoid duplicates
@@ -677,6 +742,7 @@ namespace Affärssystem
             }
         }
 
+        // *************************************************
         private void UpdateComboBox1WithRelevantColumns(string categoryName)
         {
             // Clear existing items to avoid duplicates
@@ -713,9 +779,280 @@ namespace Affärssystem
             }
         }
 
+        // *************************************************
         private void label18_Click(object sender, EventArgs e)
         {
 
         }
+
+        // *************************************************
+        // Example for huvudlagerSync_Click
+        private void huvudlagerSync_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                // Step 1: Download the XML using WebClient
+                WebClient client = new WebClient();
+                string xmlContent = client.DownloadString("https://hex.cse.kau.se/~jonavest/csharp-api/"); // Replace with your actual API URL
+                // alternative URL for testing error
+                // string xmlContent = client.DownloadString("https://hex.cse.kau.se/~jonavest/csharp-api/?action=error"); // Replace with your actual API URL
+
+                // Step 2: Load the XML into an XmlDocument
+                XmlDocument doc = new XmlDocument();
+                doc.LoadXml(xmlContent);
+
+                // Check if the XML content is empty or contains an error message
+                if (string.IsNullOrEmpty(xmlContent) || xmlContent.Contains("<error>"))
+                {
+                    MessageBox.Show("No data found in the XML response.");
+                    return;
+                }
+
+                textBox12.Text = doc.InnerXml.ToString();
+                // show number of nodes
+                productCountTextBox.Text = doc.SelectNodes("//products/*").Count.ToString();
+                // show meta data last update
+                lastUpdateTextBox.Text = doc.SelectSingleNode("//metadata/lastupdate")?.InnerText ?? "No last update found";
+                // show meta data number of products
+                lastSeedTextBox.Text = doc.SelectSingleNode("//metadata/lastseed")?.InnerText ?? "No number of last seed";
+
+                SetupProductDataTable();
+
+                // Step 3: Loop through all product nodes in the XML
+                foreach (XmlNode productNode in doc.SelectNodes("//products/*"))
+                {
+                    int id = int.Parse(productNode["id"]?.InnerText ?? "0");
+
+                    // textBox1.Text = productNode["id"]?.InnerText ?? "0";
+
+                    string name = productNode["name"]?.InnerText ?? "";
+
+                    // textBox2.Text = productNode["name"]?.InnerText ?? "";
+
+                    decimal price = decimal.Parse(productNode["price"]?.InnerText ?? "0");
+
+                    // textBox3.Text = productNode["price"]?.InnerText ?? "0";
+
+                    int numberOfItems = int.Parse(productNode["stock"]?.InnerText ?? "0");
+
+                    // textBox9.Text = productNode["stock"]?.InnerText ?? "0";
+
+                    // Check if the product already exists in the DataTable
+                    DataRow existingRow = productDataTable.Rows.Cast<DataRow>().FirstOrDefault(row => (int)row["Id"] == id);
+                    // If it exists, update the existing row
+                    if (existingRow != null)
+                    {
+                        DataRow row = existingRow;
+                        row["Name"] = name;
+                        row["Price"] = price;
+                        row["NumberOfItems"] = numberOfItems;
+                        // Update the specific fields based on the category
+                        string categoryName = productNode.Name.ToLower();
+                        switch (categoryName)
+                        {
+                            case "book":
+                                row["Category"] = "Book";
+                                //row["Info1"] = productNode["author"]?.InnerText ?? "";
+                                row["Info2"] = productNode["genre"]?.InnerText ?? "";
+                                row["Info3"] = productNode["format"]?.InnerText ?? "";
+                                row["Info4"] = productNode["language"]?.InnerText ?? "";
+                                break;
+                            case "movie":
+                                row["Category"] = "Movie";
+                                row["Info1"] = productNode["format"]?.InnerText ?? "";
+                                row["Info2"] = productNode["playtime"]?.InnerText ?? "";
+                                break;
+                            case "game":
+                                row["Category"] = "Video_Game";
+                                row["Info1"] = productNode["platform"]?.InnerText ?? "";
+                                break;
+                            default:
+                                Console.WriteLine($"Unknown category: {categoryName}");
+                                break;
+                        }
+                        // Update the DataTable
+                        productDataTable.AcceptChanges();
+                        // Update the DataGridView
+                        dataGridView1.DataSource = productDataTable;
+                        // Show a message indicating the product was updated
+                        //MessageBox.Show($"Product with ID {id} updated successfully.");
+
+                        /*******************************************************/
+
+
+                        /*******************************************************/
+
+                    }
+
+                    Console.WriteLine("Products successfully loaded into productDataTable.");
+
+                }
+
+                // MessageBox.Show($"Before: ");
+
+                updateProductsFromGrid(dataGridView1);
+                // MessageBox.Show($"After: ");
+
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"An error occurred: {ex.Message}");
+            }
+
+        }
+
+        // *************************************************
+        void updateProductsFromGrid(DataGridView dataGridView)
+        {
+            var updatedProducts = new List<Product>();
+            //MessageBox.Show($"Before row loop: ");
+
+            // Loop through the rows of the DataGridView
+            foreach (DataGridViewRow row in dataGridView.Rows)
+            {
+                // Skip empty or invalid rows
+                if (row.Cells["Id"].Value == null || row.Cells["Name"].Value == null)
+                    continue;
+                // MessageBox.Show($"In row loop 0.9");
+
+                //try
+                //{
+                // Extract common product fields
+                int id = Convert.ToInt32(row.Cells["Id"].Value);
+                string name = row.Cells["Name"].Value.ToString();
+                int price = Convert.ToInt32(row.Cells["Price"].Value);
+                int numberOfItems = Convert.ToInt32(row.Cells["NumberOfItems"].Value);
+                string categoryName = row.Cells["CategoryName"]?.Value?.ToString();
+                //}
+                /*
+                catch (Exception ex)
+                {
+                    MessageBox.Show($"Exception: {ex.Message}");
+                    throw;
+                }
+                */
+
+                // MessageBox.Show($"In row loop 0.95");
+
+                // Fields specific to subclasses
+                string format = row.Cells["Format"]?.Value?.ToString();
+                string playTime = row.Cells["PlayTime"]?.Value?.ToString();
+                string platform = row.Cells["Platform"]?.Value?.ToString();
+                string author = row.Cells["Author"]?.Value?.ToString();
+                string genre = row.Cells["Genre"]?.Value?.ToString();
+                string language = row.Cells["Language"]?.Value?.ToString();
+
+                Product product = null;
+
+                // MessageBox.Show($"In row loop 1");
+
+                // Determine the product type based on the category
+                if (categoryName == "Movie")
+                {
+                    product = new Movie(id, name, price, new Category(2, "Movie"), numberOfItems, format, playTime);
+                }
+                else if (categoryName == "VideoGame")
+                {
+                    product = new VideoGame(id, name, price, new Category(4, "Video_Game"), numberOfItems, platform);
+                }
+                else if (categoryName == "Book")
+                {
+                    product = new Book(id, name, price, new Category(3, "Book"), numberOfItems, author, genre, format, language);
+                }
+                else
+                {
+                    // If category does not match, treat as generic Product
+                    product = new Product(id, name, price, new Category(1, "Generic"), numberOfItems);
+                }
+
+                // MessageBox.Show($"In row loop 2");
+
+                updatedProducts.Add(product);
+                // MessageBox.Show($"one lap row loop and update products");
+
+            }
+
+            // Update the list of products
+            var csvReadWrite = new CSVReadWrite(); // Assuming you have access to this in your context
+            csvReadWrite.UpdateProducts(updatedProducts);
+
+            MessageBox.Show("Products updated successfully!");
+        }
+
+        private void UpdateProductInDataGrid(Product product)
+        {
+            // Assume the unique identifier is "ProductId"
+
+            string productId = product.Id.ToString();
+
+            bool productFound = false;
+
+            foreach (DataGridViewRow row in dataGridView1.Rows)
+            {
+                // Check if the current row matches the product by ProductId
+                if (row.Cells["ProductId"].Value?.ToString() == productId)
+                {
+                    // Update the relevant fields
+                    row.Cells["Price"].Value = product.Price;
+                    row.Cells["NumberOfItems"].Value = product.NumberOfItems;
+
+                    productFound = true;
+
+                    // Break once we find and update the row
+                    break;
+                }
+            }
+
+            if (!productFound)
+            {
+                MessageBox.Show($"Product with ID {productId} does not exist!");
+            }
+            else
+            {
+                MessageBox.Show($"Product with ID {productId} updated successfully.");
+            }
+        }
+
+        // *************************************************
+        private void SetupProductDataTable()
+        {
+            if (productDataTable.Columns.Count == 0)
+            {
+                // General columns
+                productDataTable.Columns.Add("Id", typeof(int));
+                productDataTable.Columns.Add("Name", typeof(string));
+                productDataTable.Columns.Add("Price", typeof(decimal));
+                productDataTable.Columns.Add("NumberOfItems", typeof(int));
+                productDataTable.Columns.Add("Category", typeof(string));
+
+                // Book-specific columns
+                productDataTable.Columns.Add("Author", typeof(string));
+                productDataTable.Columns.Add("Genre", typeof(string));
+                productDataTable.Columns.Add("Format", typeof(string));
+                productDataTable.Columns.Add("Language", typeof(string));
+
+                // Movie-specific columns
+                productDataTable.Columns.Add("PlayTime", typeof(string));
+
+                // Video Game-specific columns
+                productDataTable.Columns.Add("Platform", typeof(string));
+            }
+        }
+
+
+        private void ParseXMLToDataTable(XmlDocument doc, DataTable dt)
+        {
+            throw new NotImplementedException();
+        }
+
+        // *************************************************
+        private void label5_Click(object sender, EventArgs e)
+        {
+
+        }
+
+
     }
 }
+
+

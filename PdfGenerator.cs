@@ -3,7 +3,7 @@ using QuestPDF.Helpers;
 using QuestPDF.Infrastructure;
 using System.Collections.Generic;
 
-namespace Aff‰rssystem
+namespace Aff√§rssystem
 {
     public class PdfGenerator
     {
