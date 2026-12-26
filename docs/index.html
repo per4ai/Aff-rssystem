@@ -149,26 +149,6 @@
     .card h3 { margin: 0 0 8px; font-size: 19px; }
     .card p { margin: 0; color: var(--muted); font-size: 14px; }
 
-    .bpmn-panel {
-      display: grid; grid-template-columns: .8fr 1.2fr; gap: 28px; align-items: center;
-      padding: 28px; border: 1px solid var(--line); border-radius: 22px;
-      background: white; box-shadow: var(--shadow);
-    }
-    .bpmn-copy h3 { margin: 18px 0 10px; font-size: 24px; letter-spacing: -.025em; }
-    .bpmn-copy p { color: var(--muted); font-size: 15px; }
-    .bpmn-note {
-      padding: 13px 15px; border-left: 3px solid var(--green);
-      border-radius: 0 10px 10px 0; background: #eff9f5;
-      color: #386b5c; font-size: 13px;
-    }
-    .bpmn-figure { margin: 0; }
-    .bpmn-figure a { display: block; }
-    .bpmn-figure img {
-      display: block; width: 100%; height: auto; border: 1px solid var(--line);
-      border-radius: 14px; background: #f7f8fc;
-    }
-    .bpmn-figure figcaption { margin-top: 10px; color: var(--muted); font-size: 12px; }
-
     .architecture {
       border: 1px solid var(--line); border-radius: 22px; background: white;
       padding: 34px; box-shadow: var(--shadow);
@@ -216,7 +196,6 @@
       .window { max-width: 620px; width: 100%; }
       .feature-grid, .flow-grid { grid-template-columns: 1fr 1fr; }
       .model-grid { grid-template-columns: repeat(2, 1fr); }
-      .bpmn-panel { grid-template-columns: 1fr; }
       .arch-flow { grid-template-columns: 1fr; gap: 10px; }
       .arrow { transform: rotate(90deg); height: 28px; }
     }
@@ -244,7 +223,6 @@
       <div class="brand"><span class="brand-mark">A</span> Affärssystem</div>
       <div class="nav-links">
         <a href="#oversikt">Översikt</a>
-        <a href="#bpmn">BPMN</a>
         <a href="#arkitektur">Arkitektur</a>
         <a href="#modell">Datamodell</a>
         <a href="#flode">Flöden</a>
@@ -314,28 +292,6 @@
           <h3>Kvitto</h3>
           <p>Visa ett kvitto i gränssnittet och exportera det som PDF eller skicka det till skrivare.</p>
         </article>
-      </div>
-    </section>
-
-    <section id="bpmn">
-      <div class="section-heading">
-        <div><span class="kicker">Processarbete</span><h2>BPMN som en agil och inkluderande brygga</h2></div>
-        <p>En gemensam bild av nuläge, analys och mål gör det lättare att förstå vad som behöver förbättras - och varför.</p>
-      </div>
-      <div class="bpmn-panel">
-        <div class="bpmn-copy">
-          <span class="chip">Nuläge → analys → förbättring</span>
-          <h3>Gör processerna begripliga tillsammans</h3>
-          <p>När vi ritar verksamhets- eller AI-flöden i BPMN är målet att minska avståndet mellan utveckling och verksamhet. Ett gemensamt processdiagram gör komplexa flöden begripliga och ger medarbetare, produktägare och ledning möjlighet att bidra med konkret feedback tidigt.</p>
-          <p>Illustrationen lyfter hela förbättringsarbetet: från manuella moment, informationssilos och kommunikationsbrister, via processmodellering med BPMN, informations- och aktörsanalys, till gap-analys och prioriterade förslag. Bilden blir därmed en samtalsyta för att utforska behov och nästa steg - inte bara en teknisk ritning.</p>
-          <div class="bpmn-note">Exemplet visar ett arbetssätt och en möjlig framtidsbild. Det är inte en karta över funktioner eller integrationer som redan finns i Affärssystem V2.</div>
-        </div>
-        <figure class="bpmn-figure">
-          <a href="images/processkartlaggning-bpmn.jpg" target="_blank" rel="noopener noreferrer">
-            <img src="images/processkartlaggning-bpmn.jpg" alt="Översikt över processförbättring: nulägets utmaningar, BPMN- och aktörsanalys, gap-analys och förslag på framtida automatisering och systemarkitektur." loading="lazy">
-          </a>
-          <figcaption>Processkartläggning från nuläge till förbättringsförslag. Öppna bilden för att se den i full storlek.</figcaption>
-        </figure>
       </div>
     </section>
 
