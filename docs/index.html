@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Affärssystem — projektöversikt</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #687188;
+      --paper: #f7f8fc;
+      --card: #ffffff;
+      --line: #e7e9f2;
+      --blue: #5b67f1;
+      --blue-soft: #eef0ff;
+      --cyan: #35b6d2;
+      --green: #2fb383;
+      --orange: #f29d49;
+      --pink: #e66c96;
+      --shadow: 0 18px 50px rgba(35, 42, 78, .09);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid rgba(231, 233, 242, .9);
+      background: rgba(247, 248, 252, .92);
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      width: min(1180px, calc(100% - 40px));
+      margin: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 12px;
+      display: grid; place-items: center;
+      color: white; background: linear-gradient(135deg, var(--blue), #7b88ff);
+      box-shadow: 0 8px 20px rgba(91, 103, 241, .22);
+    }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a {
+      color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 700;
+    }
+    .nav-links a:hover { color: var(--blue); }
+
+    main { width: min(1180px, calc(100% - 40px)); margin: auto; }
+    section { scroll-margin-top: 96px; padding: 64px 0; }
+
+    .hero {
+      min-height: 560px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 60px;
+    }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--blue); font-weight: 800; font-size: 13px;
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--blue); }
+    h1 { margin: 18px 0 18px; font-size: clamp(48px, 7vw, 78px); line-height: .98; letter-spacing: -.055em; }
+    .hero h1 span {
+      color: transparent;
+      background: linear-gradient(135deg, var(--blue), var(--cyan));
+      background-clip: text;
+      -webkit-background-clip: text;
+    }
+    .lead { max-width: 590px; color: var(--muted); font-size: 18px; }
+    .actions { display: flex; gap: 12px; margin-top: 28px; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 46px; padding: 0 18px; border-radius: 12px;
+      color: white; background: var(--blue); text-decoration: none;
+      font-weight: 800; font-size: 14px;
+      box-shadow: 0 10px 24px rgba(91, 103, 241, .19);
+    }
+    .button.secondary { color: var(--ink); background: white; border: 1px solid var(--line); box-shadow: none; }
+
+    .window {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: white;
+      box-shadow: var(--shadow);
+      padding: 12px;
+      transform: rotate(1deg);
+    }
+    .window-bar {
+      height: 42px; display: flex; align-items: center; gap: 7px;
+      padding: 0 12px; border-bottom: 1px solid var(--line);
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #dfe2ec; }
+    .dot:first-child { background: #f47b73; }
+    .dot:nth-child(2) { background: #efb84d; }
+    .dot:nth-child(3) { background: #64bf83; }
+    .app-preview { display: grid; grid-template-columns: 150px 1fr; min-height: 360px; }
+    .app-sidebar { padding: 18px 10px; border-right: 1px solid var(--line); }
+    .app-logo { height: 34px; width: 34px; border-radius: 10px; background: var(--blue); margin: 0 8px 18px; }
+    .app-side-item { height: 34px; margin: 7px 0; border-radius: 8px; background: #f5f6fa; }
+    .app-side-item.active { background: var(--blue-soft); border-left: 3px solid var(--blue); }
+    .app-content { padding: 22px; }
+    .app-title { width: 150px; height: 16px; border-radius: 5px; background: var(--ink); opacity: .85; margin-bottom: 18px; }
+    .app-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .app-stat { height: 76px; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+    .app-stat i { display: block; width: 30px; height: 7px; border-radius: 4px; background: var(--blue); margin-bottom: 12px; }
+    .app-stat b { display: block; width: 62%; height: 22px; border-radius: 6px; background: #edf0f7; }
+    .app-table { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+    .app-row { display: grid; grid-template-columns: 1fr 60px 70px; gap: 12px; align-items: center; height: 48px; padding: 0 12px; border-bottom: 1px solid var(--line); }
+    .app-row:last-child { border: 0; }
+    .app-row span { height: 8px; border-radius: 5px; background: #edf0f7; }
+    .app-row span:nth-child(2) { background: #dfe4fb; }
+
+    .section-heading { display: flex; justify-content: space-between; align-items: end; margin-bottom: 28px; }
+    .section-heading h2 { margin: 8px 0 0; font-size: 38px; letter-spacing: -.035em; }
+    .section-heading p { max-width: 430px; margin: 0; color: var(--muted); }
+    .kicker { color: var(--blue); font-size: 12px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px;
+      padding: 24px; box-shadow: 0 10px 30px rgba(35, 42, 78, .04);
+    }
+    .card-icon {
+      width: 46px; height: 46px; border-radius: 13px;
+      display: grid; place-items: center; margin-bottom: 18px;
+      color: var(--blue); background: var(--blue-soft); font-size: 20px;
+    }
+    .card:nth-child(2) .card-icon { color: #208f78; background: #e8f7f2; }
+    .card:nth-child(3) .card-icon { color: #c27a31; background: #fff2e5; }
+    .card h3 { margin: 0 0 8px; font-size: 19px; }
+    .card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+    .architecture {
+      border: 1px solid var(--line); border-radius: 22px; background: white;
+      padding: 34px; box-shadow: var(--shadow);
+    }
+    .arch-flow { display: grid; grid-template-columns: 1fr 44px 1fr 44px 1.25fr; align-items: center; }
+    .arch-node { min-height: 130px; border-radius: 16px; border: 1px solid var(--line); padding: 18px; background: #fbfbfd; }
+    .arch-node strong { display: block; font-size: 16px; margin: 5px 0 10px; }
+    .arch-node small { color: var(--muted); }
+    .arch-node.core { background: linear-gradient(145deg, #f7f8ff, #eef1ff); border-color: #dde2ff; }
+    .arrow { text-align: center; color: #adb3c4; font-size: 22px; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .chip { border-radius: 999px; padding: 5px 8px; background: white; border: 1px solid var(--line); font-size: 11px; font-weight: 800; }
+
+    .model-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .model-card { position: relative; border: 1px solid var(--line); border-radius: 16px; background: white; padding: 18px; }
+    .model-card::before { content: ""; position: absolute; left: 18px; top: 0; width: 44px; height: 4px; border-radius: 0 0 4px 4px; background: var(--blue); }
+    .model-card:nth-child(2)::before { background: var(--cyan); }
+    .model-card:nth-child(3)::before { background: var(--green); }
+    .model-card:nth-child(4)::before { background: var(--orange); }
+    .model-card:nth-child(5)::before { background: var(--pink); }
+    .model-card h3 { margin: 8px 0 10px; font-size: 15px; }
+    .model-card code { display: block; color: var(--muted); font-size: 12px; line-height: 1.8; }
+
+    .flow-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .flow-step { border-radius: 16px; padding: 18px; background: white; border: 1px solid var(--line); }
+    .flow-number { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: white; background: var(--ink); font-size: 12px; font-weight: 900; }
+    .flow-step:nth-child(2) .flow-number { background: var(--blue); }
+    .flow-step:nth-child(3) .flow-number { background: var(--green); }
+    .flow-step:nth-child(4) .flow-number { background: var(--orange); }
+    .flow-step h3 { margin: 14px 0 6px; font-size: 16px; }
+    .flow-step p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .tech-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .tech-row { display: flex; align-items: center; gap: 14px; background: white; border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+    .tech-badge { width: 42px; height: 42px; flex: 0 0 42px; display: grid; place-items: center; border-radius: 12px; background: var(--blue-soft); color: var(--blue); font-weight: 900; }
+    .tech-row strong { display: block; }
+    .tech-row span { color: var(--muted); font-size: 13px; }
+
+    footer { border-top: 1px solid var(--line); margin-top: 30px; padding: 30px 0 45px; color: var(--muted); font-size: 13px; }
+    footer .nav { align-items: center; }
+
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; padding-top: 55px; }
+      .window { max-width: 620px; width: 100%; }
+      .feature-grid, .flow-grid { grid-template-columns: 1fr 1fr; }
+      .model-grid { grid-template-columns: repeat(2, 1fr); }
+      .arch-flow { grid-template-columns: 1fr; gap: 10px; }
+      .arrow { transform: rotate(90deg); height: 28px; }
+    }
+    @media (max-width: 620px) {
+      main, .nav { width: min(100% - 28px, 1180px); }
+      section { padding: 44px 0; }
+      h1 { font-size: 48px; }
+      .lead { font-size: 16px; }
+      .actions { flex-direction: column; align-items: stretch; }
+      .window { transform: none; }
+      .app-preview { grid-template-columns: 86px 1fr; }
+      .app-content { padding: 14px; }
+      .app-row { grid-template-columns: 1fr 45px; }
+      .app-row span:last-child { display: none; }
+      .section-heading { align-items: start; flex-direction: column; gap: 10px; }
+      .section-heading h2 { font-size: 32px; }
+      .feature-grid, .flow-grid, .model-grid, .tech-list { grid-template-columns: 1fr; }
+      .architecture { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Huvudnavigation">
+      <div class="brand"><span class="brand-mark">A</span> Affärssystem</div>
+      <div class="nav-links">
+        <a href="#oversikt">Översikt</a>
+        <a href="#arkitektur">Arkitektur</a>
+        <a href="#modell">Datamodell</a>
+        <a href="#flode">Flöden</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="oversikt">
+      <div>
+        <span class="eyebrow">C# · .NET 8 · Windows Forms</span>
+        <h1>Affärssystem <span>V2</span></h1>
+        <p class="lead">En stationär affärsapplikation för lagerhantering, kassaflöde och återbäring. Produkten visas och hanteras i en tydlig arbetsyta, medan CSV-filen fungerar som den lokala datakällan.</p>
+        <div class="actions">
+          <a class="button" href="#arkitektur">Utforska systemet</a>
+          <a class="button secondary" href="../README.md">Öppna README</a>
+        </div>
+      </div>
+
+      <div class="window" aria-label="Illustration av applikationens gränssnitt">
+        <div class="window-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="app-preview">
+          <aside class="app-sidebar">
+            <div class="app-logo"></div>
+            <div class="app-side-item active"></div>
+            <div class="app-side-item"></div>
+            <div class="app-side-item"></div>
+            <div class="app-side-item"></div>
+          </aside>
+          <div class="app-content">
+            <div class="app-title"></div>
+            <div class="app-stats">
+              <div class="app-stat"><i></i><b></b></div>
+              <div class="app-stat"><i></i><b></b></div>
+              <div class="app-stat"><i></i><b></b></div>
+            </div>
+            <div class="app-table">
+              <div class="app-row"><span></span><span></span><span></span></div>
+              <div class="app-row"><span></span><span></span><span></span></div>
+              <div class="app-row"><span></span><span></span><span></span></div>
+              <div class="app-row"><span></span><span></span><span></span></div>
+              <div class="app-row"><span></span><span></span><span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="funktioner">
+      <div class="section-heading">
+        <div><span class="kicker">Huvudfunktioner</span><h2>Tre arbetsytor. Ett flöde.</h2></div>
+        <p>Varje Windows Forms-vy ansvarar för ett tydligt moment i affärens vardag.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="card">
+          <div class="card-icon">◆</div>
+          <h3>Lager</h3>
+          <p>Visa, lägga till och ta bort produkter, kategorifilter, leverans-påfyllnad samt sökning på produktattribut.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">⌁</div>
+          <h3>Kassa</h3>
+          <p>Lägg artiklar i kundvagnen, bearbeta köp eller återbäring och uppdatera lagersaldot direkt.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">▤</div>
+          <h3>Kvitto</h3>
+          <p>Visa ett kvitto i gränssnittet och exportera det som PDF eller skicka det till skrivare.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="arkitektur">
+      <div class="section-heading">
+        <div><span class="kicker">Arkitektur</span><h2>En enkel lokal kedja</h2></div>
+        <p>Gränssnittet delar samma produktlager och CSV-abstraktion, så att lager och kassa arbetar mot samma data.</p>
+      </div>
+      <div class="architecture">
+        <div class="arch-flow">
+          <div class="arch-node">
+            <span class="chip">Presentation</span>
+            <strong>Windows Forms</strong>
+            <small>Form1 · Lager · Kassa</small>
+            <div class="chip-row"><span class="chip">knappar</span><span class="chip">tabeller</span><span class="chip">dialoger</span></div>
+          </div>
+          <div class="arrow">→</div>
+          <div class="arch-node core">
+            <span class="chip">Domän &amp; data</span>
+            <strong>Affärslogik</strong>
+            <small>CSVReadWrite · kategorier · produkter</small>
+            <div class="chip-row"><span class="chip">lager</span><span class="chip">kassa</span><span class="chip">kvitto</span></div>
+          </div>
+          <div class="arrow">→</div>
+          <div class="arch-node">
+            <span class="chip">Beständighet</span>
+            <strong>CSV + PDF</strong>
+            <small>CSV_DB.csv · Receipt.pdf · kvitton</small>
+            <div class="chip-row"><span class="chip">läsa</span><span class="chip">skriva</span><span class="chip">exportera</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="modell">
+      <div class="section-heading">
+        <div><span class="kicker">Datamodell</span><h2>Produktfamiljer och kategorier</h2></div>
+        <p>En gemensam basmodell utökas med egenskaper som hör till den valda kategorin.</p>
+      </div>
+      <div class="model-grid">
+        <article class="model-card"><h3>Product</h3><code>Id<br>Name<br>Price<br>Category<br>NumberOfItems</code></article>
+        <article class="model-card"><h3>Category</h3><code>Id<br>Name</code></article>
+        <article class="model-card"><h3>Movie</h3><code>Format<br>PlayTime</code></article>
+        <article class="model-card"><h3>Book</h3><code>Author<br>Genre<br>Format<br>Language</code></article>
+        <article class="model-card"><h3>VideoGame</h3><code>Platform</code></article>
+      </div>
+    </section>
+
+    <section id="flode">
+      <div class="section-heading">
+        <div><span class="kicker">Typiskt köpflöde</span><h2>Från lager till kvitto</h2></div>
+        <p>Det här är den centrala kedjan genom applikationen vid ett nytt köp.</p>
+      </div>
+      <div class="flow-grid">
+        <article class="flow-step"><span class="flow-number">01</span><h3>Läs lager</h3><p>Form1 läser standardfilen och registrerar tillgängliga produkter i CSVReadWrite.</p></article>
+        <article class="flow-step"><span class="flow-number">02</span><h3>Öppna kassan</h3><p>Kassan visar lagervarorna i en DataGridView och låter användaren välja antal.</p></article>
+        <article class="flow-step"><span class="flow-number">03</span><h3>Bearbeta köp</h3><p>Varor förs över till kundvagnen. Lagret minskar och totalpriset beräknas.</p></article>
+        <article class="flow-step"><span class="flow-number">04</span><h3>Spara &amp; exportera</h3><p>Lagerstatus skrivs tillbaka till CSV och ett kvitto kan visas, skrivas ut eller exporteras.</p></article>
+      </div>
+    </section>
+
+    <section id="teknik">
+      <div class="section-heading">
+        <div><span class="kicker">Teknisk översikt</span><h2>Byggstenarna i projektet</h2></div>
+        <p>Projektets viktigaste ramverk och lokala format samlade på ett ställe.</p>
+      </div>
+      <div class="tech-list">
+        <div class="tech-row"><span class="tech-badge">.NET</span><div><strong>.NET 8 Windows Forms</strong><span>Stationär WinExe-applikation med Nullable och Implicit Usings aktiverade.</span></div></div>
+        <div class="tech-row"><span class="tech-badge">C#</span><div><strong>C# och klassmodellering</strong><span>Arv används för Movie, Book och VideoGame.</span></div></div>
+        <div class="tech-row"><span class="tech-badge">CSV</span><div><strong>Lokal CSV-persistens</strong><span>CSV_DB.csv är standardkällan; custom CSV-läsning hanterar citattecken och kolumnfält.</span></div></div>
+        <div class="tech-row"><span class="tech-badge">PDF</span><div><strong>QuestPDF</strong><span>Genererar kvitton som PDF-filer för vidare utskrift eller arkivering.</span></div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="nav"><span>Affärssystem — projektpresentation</span><a class="nav-links" href="../README.md" style="color:var(--blue); text-decoration:none">README →</a></div>
+  </footer>
+</body>
+</html>
